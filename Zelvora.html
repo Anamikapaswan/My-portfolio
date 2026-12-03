@@ -1,0 +1,1672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZELVORA | Fashion Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #4b2450;
+    --cream: #faf7f3;
+    --rose: #d6b1a8;
+    --dark: #211b20;
+    --text: #514651;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: var(--text);
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    background: var(--purple);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 285px;
+    height: 100vh;
+    background: #faf7f3;
+    border-right: 1px solid #eee5df;
+    padding: 40px 25px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    letter-spacing: 3px;
+    color: var(--purple);
+    margin: 0 18px;
+}
+
+.logo small {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+    color: #8d7889;
+}
+
+.side-heading {
+    margin: 38px 18px 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a18b9e;
+    font-weight: bold;
+}
+
+.sidebar nav a {
+    display: block;
+    text-decoration: none;
+    color: #55475a;
+    padding: 15px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #eee5ed;
+    color: var(--purple);
+}
+
+.side-card {
+    background: var(--purple);
+    color: white;
+    margin-top: 35px;
+    padding: 22px 19px;
+    border-radius: 13px;
+}
+
+.side-card small {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.side-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 15px 0 10px;
+    line-height: 1.2;
+}
+
+.side-card p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 285px;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    background: white;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #29212b;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+    color: var(--rose);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.search {
+    border: 1px solid #eee1e8;
+    border-radius: 30px;
+    padding: 12px 15px;
+    width: 175px;
+    outline: none;
+}
+
+.nav-right button {
+    border: none;
+    background: white;
+    color: var(--purple);
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.cart-count {
+    font-size: 10px;
+    background: var(--purple);
+    color: white;
+    padding: 3px 6px;
+    border-radius: 50%;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: var(--purple);
+    cursor: pointer;
+}
+
+.mobile-logo {
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 480px;
+    margin: 25px 4%;
+    border-radius: 4px;
+    background:
+    linear-gradient(90deg, rgba(30,15,30,.65), rgba(30,15,30,.12)),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+    padding: 45px;
+}
+
+.hero-content .eyebrow {
+    color: #e9c9bc;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 58px;
+    font-weight: normal;
+    line-height: 1.1;
+    margin: 22px 0;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.primary-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: #79527a;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 65px 5%;
+}
+
+.eyebrow {
+    color: #c49b91;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 37px;
+    color: var(--purple);
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+/* CATEGORY */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    position: relative;
+    height: 270px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.category-card:hover img {
+    transform: scale(1.07);
+}
+
+.category-card::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.55));
+}
+
+.category-card h3 {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    z-index: 2;
+}
+
+/* OFFER */
+
+.offer {
+    margin: 10px 4% 25px;
+    padding: 38px 20px;
+    text-align: center;
+    background: #f3e9e8;
+}
+
+.offer h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: var(--purple);
+    font-weight: normal;
+}
+
+.offer p {
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.offer strong {
+    color: #a56f72;
+    letter-spacing: 3px;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    border: 1px solid var(--purple);
+    background: white;
+    color: var(--purple);
+    padding: 11px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: var(--purple);
+    color: white;
+}
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #eee8e9;
+    transition: .3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 25px #4b245018;
+    transform: translateY(-4px);
+}
+
+.product-image {
+    position: relative;
+    height: 290px;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.04);
+}
+
+.product-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: white;
+    color: var(--purple);
+    padding: 7px 10px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-info h3 {
+    font-family: Georgia, serif;
+    color: var(--purple);
+    font-size: 18px;
+    margin-bottom: 9px;
+    cursor: pointer;
+}
+
+.product-info p {
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    margin-left: 7px;
+}
+
+.product-info button {
+    border: none;
+    background: var(--purple);
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.product-info button:hover {
+    background: #805c7f;
+}
+
+/* STORY */
+
+.story {
+    margin: 20px 4% 60px;
+    padding: 55px 30px;
+    background: #f5efeb;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.story h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    color: var(--purple);
+}
+
+.story p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #716571;
+}
+
+/* FOOTER - LIKE YOUR REFERENCE */
+
+footer {
+    background: #211b20;
+    color: white;
+    padding: 55px 5% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer-brand h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #e6c3b2;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #d1c5d0;
+    max-width: 260px;
+}
+
+.footer-column h4 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.footer-column a {
+    display: block;
+    text-decoration: none;
+    color: #d1c5d0;
+    font-size: 11px;
+    margin-bottom: 12px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: #e6c3b2;
+    padding-left: 4px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #51434e;
+    padding-top: 22px;
+    text-align: center;
+    color: #c5b6c3;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+/* PRODUCT DETAILS */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.overlay.show {
+    display: flex;
+}
+
+.detail-box {
+    width: 850px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    padding: 30px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    border: none;
+    background: #f2eaf0;
+    color: var(--purple);
+    font-size: 24px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-top: 20px;
+}
+
+.detail-main-image {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.thumbnails img {
+    width: 65px;
+    height: 70px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.thumbnails img.active {
+    border-color: var(--purple);
+}
+
+.detail-info h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    color: var(--purple);
+    font-size: 29px;
+    margin: 15px 0;
+}
+
+.detail-info p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 14px 0;
+}
+
+.detail-price {
+    font-size: 22px;
+    color: var(--purple);
+}
+
+.sizes {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 20px;
+    flex-wrap: wrap;
+}
+
+.size-btn {
+    border: 1px solid #ddd;
+    padding: 10px 15px;
+    background: white;
+    cursor: pointer;
+}
+
+.size-btn.selected {
+    background: var(--purple);
+    color: white;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.quantity button {
+    background: #f3edf2;
+    border: none;
+    padding: 8px 13px;
+    cursor: pointer;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.detail-actions button {
+    padding: 13px 18px;
+    border: none;
+    background: var(--purple);
+    color: white;
+    cursor: pointer;
+}
+
+/* CART */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -430px;
+    width: 390px;
+    max-width: 100%;
+    height: 100vh;
+    background: white;
+    z-index: 3000;
+    padding: 30px 22px;
+    overflow-y: auto;
+    transition: .3s;
+    box-shadow: -5px 0 20px #0002;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-panel h2 {
+    font-family: Georgia, serif;
+    color: var(--purple);
+    margin: 30px 0 20px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+    padding: 14px 0;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 75px;
+    object-fit: cover;
+}
+
+.cart-item p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.remove-btn {
+    border: none;
+    background: none;
+    color: #a45d67;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.cart-total {
+    margin-top: 25px;
+    color: var(--purple);
+}
+
+.checkout-btn {
+    width: 100%;
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 15px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+/* MOBILE SIDEBAR OVERLAY */
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 900;
+}
+
+.sidebar-backdrop.show {
+    display: block;
+}
+
+.sidebar-close {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--purple);
+    font-size: 25px;
+    cursor: pointer;
+    position: absolute;
+    right: 18px;
+    top: 18px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: var(--purple);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 25px;
+    font-size: 12px;
+    z-index: 4000;
+    transition: .3s;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .search {
+        width: 140px;
+    }
+}
+
+@media(max-width: 760px) {
+
+    .sidebar {
+        width: 280px;
+        transform: translateX(-100%);
+        transition: transform .3s ease;
+        z-index: 1000;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-close {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .mobile-logo {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: 23px;
+        color: var(--purple);
+        letter-spacing: 2px;
+    }
+
+    .navbar {
+        padding: 0 15px;
+        gap: 10px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .search {
+        width: 125px;
+        padding: 10px;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .hero {
+        min-height: 390px;
+        margin: 15px;
+    }
+
+    .hero-content {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-card {
+        height: 200px;
+    }
+
+    .section {
+        padding: 45px 18px;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+        padding: 35px 22px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-main-image {
+        height: 300px;
+    }
+}
+
+@media(max-width: 420px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 190px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .categories {
+        gap: 10px;
+    }
+
+    .category-card {
+        height: 165px;
+    }
+
+    .footer-grid {
+        gap: 25px 15px;
+    }
+
+    .footer-brand h2 {
+        font-size: 26px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement"><marquee>
+    WELCOME TO ZELVORA ✦ DISCOVER YOUR EVERYDAY STYLE</marquee>
+</div>
+
+<!-- MOBILE SIDEBAR BACKDROP -->
+<div class="sidebar-backdrop" id="sidebarBackdrop"
+     onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <button class="sidebar-close" onclick="closeSidebar()">×</button>
+
+    <div class="logo">
+        ZELVORA
+        <small>STYLE • ELEGANCE • YOU</small>
+    </div>
+
+    <p class="side-heading">DISCOVER</p>
+
+    <nav>
+        <a href="#home" class="active" onclick="closeSidebar()">⌂ &nbsp; Home</a>
+        <a href="#categories" onclick="closeSidebar()">✿ &nbsp; Collections</a>
+        <a href="#shop" onclick="filterCategory('Kurtis'); closeSidebar()">♧ &nbsp; Kurtis</a>
+        <a href="#shop" onclick="filterCategory('Bags'); closeSidebar()">▱ &nbsp; Handbags</a>
+        <a href="#shop" onclick="filterCategory('All'); closeSidebar()">✧ &nbsp; New Arrivals</a>
+    </nav>
+
+    <p class="side-heading">YOUR STYLE</p>
+
+    <nav>
+        <a href="#offers" onclick="closeSidebar()">% &nbsp; Offers & Deals</a>
+        <a href="#story" onclick="closeSidebar()">♡ &nbsp; Our Story</a>
+        <a href="#contact" onclick="closeSidebar()">✉ &nbsp; Contact Us</a>
+    </nav>
+
+    <div class="side-card">
+        <small>THE ZELVORA EDIT</small>
+        <h3>Everyday,<br>elevated.</h3>
+        <p>Thoughtful styles for the moments that make you, you.</p>
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+        <div class="mobile-logo">ZELVORA</div>
+
+        <nav class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#shop">SHOP</a>
+            <a href="#categories">COLLECTIONS</a>
+            <a href="#story">OUR STORY</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+
+        <div class="nav-right">
+            <input class="search" id="searchInput"
+                   type="text" placeholder="⌕ Search products..."
+                   oninput="renderProducts()">
+
+            <button onclick="showToast('Wishlist feature coming soon!')">♡</button>
+
+            <button onclick="openCart()">
+                ♧ <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">THE NEW SEASON COLLECTION</p>
+
+            <h1>Welcome to<br>ZELVORA.</h1>
+
+            <p>
+                Discover beautiful kurtis and handbags
+                made to bring <br>a little more elegance
+                to your everyday life.
+            </p>
+
+            <a href="#shop" class="primary-btn">SHOP NOW →</a>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories">
+
+        <p class="eyebrow">EXPLORE ZELVORA</p>
+        <h2 class="section-title">Shop By Category</h2>
+
+        <div class="categories">
+
+            <div class="category-card" onclick="filterCategory('Kurtis')">
+                <img src="https://i.etsystatic.com/40063960/r/il/f286a3/6285439328/il_fullxfull.6285439328_27bh.jpg" alt="Kurtis">
+                <h3>Kurtis</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Bags')">
+                <img src="https://images-na.ssl-images-amazon.com/images/I/81E1+kRA7VL.jpg" alt="Handbags">
+                <h3>Handbags</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('All')">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="New arrivals">
+                <h3>New Arrivals</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OFFER -->
+    <section class="offer" id="offers">
+        <h2>A Little Something For You</h2>
+        <p>Enjoy 10% OFF on your first shopping experience.</p>
+        <strong>USE CODE: WELCOME10</strong>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="section" id="shop">
+
+        <p class="eyebrow">HANDPICKED FOR YOU</p>
+        <h2 class="section-title">The Zelvora Collection</h2>
+
+        <div class="filters">
+            <button class="active" onclick="filterCategory('All')">All Products</button>
+            <button onclick="filterCategory('Kurtis')">Kurtis</button>
+            <button onclick="filterCategory('Bags')">Bags</button>
+        </div>
+
+        <div class="products" id="productGrid"></div>
+
+    </section>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+        <div>
+            <p class="eyebrow">A NOTE FROM ZELVORA</p>
+            <h2>Style is personal.<br>Make it yours.</h2>
+        </div>
+
+        <p>
+            At Zelvora, we believe getting dressed should feel
+            easy and joyful. From beautiful everyday kurtis to
+            handbags that go everywhere with you, we're here
+            to help you find your next favourite.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <h2>ZELVORA</h2>
+                <p>
+                    Fashion made for your everyday story.
+                    Discover your style, one beautiful find at a time.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>SHOP</h4>
+                <a href="#shop" onclick="filterCategory('Kurtis')">Kurtis</a>
+                <a href="#shop" onclick="filterCategory('Bags')">Handbags</a>
+                <a href="#shop" onclick="filterCategory('All')">New Arrivals</a>
+                <a href="#offers">Special Offers</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>HELP</h4>
+                <a href="#contact">Contact Us</a>
+                <a href="#contact">Shipping Info</a>
+                <a href="#contact">Returns</a>
+                <a href="#contact">FAQs</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>FOLLOW ZELVORA</h4>
+                <a href="#contact">Instagram ↗</a>
+                <a href="#contact">Facebook ↗</a>
+                <a href="#contact">Pinterest ↗</a>
+                <a href="mailto:hello@zelvora.com">Email Us ↗</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 ZELVORA. ALL RIGHTS RESERVED. MADE WITH STYLE ♡
+        </div>
+
+    </footer>
+
+</main>
+
+<!-- PRODUCT DETAILS POPUP -->
+<div class="overlay" id="detailOverlay" onclick="overlayClose(event)">
+    <div class="detail-box">
+        <button class="close-btn" onclick="closeDetail()">×</button>
+        <div id="detailContent"></div>
+    </div>
+</div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+
+    <button class="close-btn" onclick="closeCart()">×</button>
+
+    <h2>Your Shopping Bag</h2>
+
+    <div id="cartItems"></div>
+
+    <h3 class="cart-total" id="cartTotal">Total: ₹0</h3>
+
+    <button class="checkout-btn" onclick="checkoutDemo()">
+        PROCEED TO CHECKOUT
+    </button>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// PRODUCT DATA
+
+const products = [
+    {
+        id: 1,
+        name: "Floral Printed Kurti",
+        category: "Kurtis",
+        price: 799,
+        old: 1199,
+        tag: "BESTSELLER",
+        images: [
+            "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_75,w_1080/v1/assets/images/2025/JUNE/28/fW2qe91Z_ade1db7a4f424f4ba20a2f5ab2be697d.jpg",
+            "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_75,w_1080/v1/assets/images/35351966/2025/7/8/ecc1412f-073d-4827-80f0-f8eb17407b5f1751964738732-Anouk-Rustic-Women-Floral-Printed-Pure-Cotton-Kurti-18717519-1.jpg",
+            "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_75,w_1080/v1/assets/images/2025/MAY/21/CZCon7VE_9a9feed4e1484141b10889d606c66e65.jpg"
+        ]
+    },
+    {
+        id: 2,
+        name: "Everyday Cotton Kurti",
+        category: "Kurtis",
+        price: 599,
+        old: 899,
+        tag: "NEW",
+        images: [
+            "https://fabricbazaar.co/cdn/shop/products/KRS_2583.jpg?v=1675434248",
+            "https://medias.utsavfashion.com/media/catalog/product/cache/1/image/1000x/040ec09b1e35df139433887a97daa66f/b/l/block-printed-pure-cotton-aline-kurta-set-in-dark-blue-v1-tqm842.jpg",
+            "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_75,w_1080/v1/assets/images/8627291/2019/3/18/26cd5018-d30d-4d9d-b653-4dc230fab46a1552906632809-IMARA-Women-Off-White-Printed-A-Line-Kurta-9341552906631643-1.jpg"
+        ]
+    },
+    {
+        id: 3,
+        name: "Elegant Festive Kurti",
+        category: "Kurtis",
+        price: 999,
+        old: 1499,
+        tag: "POPULAR",
+        images: [
+            "https://i.pinimg.com/originals/2b/10/a5/2b10a5c6a8bb63d20a437c700dc483bf.jpg",
+            "https://assets0.mirraw.com/images/13574335/image_original_zoom.jpeg?1761637153",
+            "https://assets.myntassets.com/h_200,w_200,c_fill,g_auto/h_1440,q_75,w_1080/v1/assets/images/2025/NOVEMBER/9/VnEc7Gop_297e59d3aa9f401b9024c0f4e4874d23.jpg"
+        ]
+    },
+    {
+        id: 4,
+        name: "Classic Everyday Tote",
+        category: "Bags",
+        price: 899,
+        old: 1299,
+        tag: "BESTSELLER",
+        images: [
+            "https://i5.walmartimages.com/seo/Purses-and-Handbags-for-Women-Fashion-Ladies-PU-Leather-Top-Handle-Satchel-Shoulder-Tote-Bags-Plum-Bow-Crossbody-Bag_4a1cd605-0a0a-4d5a-bb58-7e9f46ddd4db.6a036c28a1fd6898da8d08575a910883.jpeg",
+            "https://teonclothingshop.co.uk/cdn/shop/files/teonclothingshop-women-s-bag-made-of-high-quality-soft-leather-39536873963679.webp?v=1716879763&width=1280",
+            "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80"
+        ]
+    },
+    {
+        id: 5,
+        name: "Chic Shoulder Bag",
+        category: "Bags",
+        price: 1199,
+        old: 1699,
+        tag: "NEW",
+        images: [
+            "https://th.bing.com/th/id/R.dcd0050d62636acdc977fca0d5caefbe?rik=5oHNAnUIz70P1Q&riu=http%3a%2f%2ffinelook.com%2fcdn%2fshop%2ffiles%2fPink_handbag_with_gold_accents.png%3fv%3d1780306025&ehk=7PmOYLcKVzjpxftJwHmKYFDhZKHh1rMF8ZveoNllHiA%3d&risl=&pid=ImgRaw&r=0",
+            "https://i5.walmartimages.com/seo/PORT-LOTUS-Women-s-Crossbody-Bag-Fashion-Textured-Faux-Leather-Shoulder-Bag-Wide-Adjustable-Strap-Gold-Chain-Trendy-Flap-Purse-Daily-Wear_9847cc1d-2d60-4c83-85df-9981828fb800.4b1a31a381856ff86de4b90cb93b04c5.png",
+            "https://mediahub.debenhams.com/m5056657311544_dusty%20pink_xl.jpeg"
+        ]
+    },
+    {
+        id: 6,
+        name: "Minimal Sling Bag",
+        category: "Bags",
+        price: 699,
+        old: 999,
+        tag: "TRENDING",
+        images: [
+            "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",
+            "https://littleboxindia.com/cdn/shop/files/20260512105925-SHB1007_20_1.jpg?v=1778657834",
+            "https://img.freepik.com/premium-photo/glamorous-refined-luxury-handbag-fashionconscious-women_927923-2888.jpg"
+        ]
+    }
+];
+
+let cart = [];
+let selectedCategory = "All";
+let selectedProduct = null;
+let selectedSize = "M";
+let quantity = 1;
+
+
+// DISPLAY PRODUCTS
+
+function renderProducts() {
+
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    const filtered = products.filter(product => {
+        const categoryMatch =
+            selectedCategory === "All" ||
+            product.category === selectedCategory;
+
+        const searchMatch =
+            product.name.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    grid.innerHTML = "";
+
+    filtered.forEach(product => {
+
+        grid.innerHTML += `
+            <div class="product-card">
+
+                <div class="product-image">
+                    <span class="product-tag">${product.tag}</span>
+
+                    <img src="${product.images[0]}"
+                         alt="${product.name}"
+                         onclick="openDetail(${product.id})">
+                </div>
+
+                <div class="product-info">
+
+                    <h3 onclick="openDetail(${product.id})">
+                        ${product.name}
+                    </h3>
+
+                    <p>
+                        ₹${product.price}
+                        <span class="old-price">₹${product.old}</span>
+                    </p>
+
+                    <button onclick="openDetail(${product.id})">
+                        VIEW PRODUCT
+                    </button>
+
+                    <button onclick="addToCart(${product.id}, 'M', 1)">
+                        ADD TO BAG
+                    </button>
+
+                </div>
+            </div>
+        `;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p>No products found.</p>";
+    }
+}
+
+
+// CATEGORY FILTER
+
+function filterCategory(category) {
+
+    selectedCategory = category;
+    renderProducts();
+
+    document.querySelectorAll(".filters button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const buttons = document.querySelectorAll(".filters button");
+
+    if (category === "All") buttons[0].classList.add("active");
+    if (category === "Kurtis") buttons[1].classList.add("active");
+    if (category === "Bags") buttons[2].classList.add("active");
+
+    document.getElementById("shop").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// PRODUCT DETAILS
+
+function openDetail(id) {
+
+    selectedProduct = products.find(product => product.id === id);
+    selectedSize = "M";
+    quantity = 1;
+
+    const product = selectedProduct;
+
+    let sizeSection = "";
+
+    if (product.category === "Kurtis") {
+        sizeSection = `
+            <h4>Select Size</h4>
+
+            <div class="sizes">
+                ${["S", "M", "L", "XL", "XXL"].map(size => `
+                    <button class="size-btn ${size === "M" ? "selected" : ""}"
+                            onclick="selectSize('${size}', this)">
+                        ${size}
+                    </button>
+                `).join("")}
+            </div>
+        `;
+    } else {
+        sizeSection = "<p>Size: Standard</p>";
+    }
+
+    document.getElementById("detailContent").innerHTML = `
+
+        <div class="detail-grid">
+
+            <div>
+                <img class="detail-main-image"
+                     id="mainProductImage"
+                     src="${product.images[0]}">
+
+                <div class="thumbnails">
+                    ${product.images.map((image, index) => `
+                        <img src="${image}"
+                             class="${index === 0 ? "active" : ""}"
+                             onclick="changeImage('${image}', this)">
+                    `).join("")}
+                </div>
+            </div>
+
+            <div class="detail-info">
+
+                <p class="eyebrow">${product.tag}</p>
+
+                <h2>${product.name}</h2>
+
+                <div class="detail-price">₹${product.price}</div>
+
+                <p>
+                    <del>₹${product.old}</del>
+                </p>
+
+                <p>
+                    Discover beautiful everyday fashion with
+                    Zelvora. A lovely addition to your collection.
+                </p>
+
+                ${sizeSection}
+
+                <h4>Quantity</h4>
+
+                <div class="quantity">
+                    <button onclick="changeQty(-1)">−</button>
+                    <span id="quantityValue">1</span>
+                    <button onclick="changeQty(1)">+</button>
+                </div>
+
+                <div class="detail-actions">
+                    <button onclick="addSelectedProduct()">ADD TO BAG</button>
+                    <button onclick="buyNow()">BUY NOW</button>
+                </div>
+
+            </div>
+        </div>
+    `;
+
+    document.getElementById("detailOverlay").classList.add("show");
+}
+
+
+// CHANGE PRODUCT IMAGE
+
+function changeImage(image, element) {
+
+    document.getElementById("mainProductImage").src = image;
+
+    document.querySelectorAll(".thumbnails img").forEach(img => {
+        img.classList.remove("active");
+    });
+
+    element.classList.add("active");
+}
+
+
+// SELECT SIZE
+
+function selectSize(size, button) {
+
+    selectedSize = size;
+
+    document.querySelectorAll(".size-btn").forEach(btn => {
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+}
+
+
+// CHANGE QUANTITY
+
+function changeQty(number) {
+
+    quantity += number;
+
+    if (quantity < 1) quantity = 1;
+
+    document.getElementById("quantityValue").innerText = quantity;
+}
+
+
+// ADD TO CART
+
+function addToCart(id, size, qty) {
+
+    const product = products.find(p => p.id === id);
+
+    const existing = cart.find(item =>
+        item.id === id && item.size === size
+    );
+
+    if (existing) {
+        existing.quantity += qty;
+    } else {
+        cart.push({
+            id: id,
+            name: product.name,
+            price: product.price,
+            image: product.images[0],
+            size: size,
+            quantity: qty
+        });
+    }
+
+    updateCart();
+    showToast("Product added to your bag!");
+}
+
+
+// ADD SELECTED PRODUCT
+
+function addSelectedProduct() {
+
+    const size = selectedProduct.category === "Kurtis"
+        ? selectedSize
+        : "Standard";
+
+    addToCart(selectedProduct.id, size, quantity);
+    closeDetail();
+}
+
+
+// BUY NOW
+
+function buyNow() {
+
+    addSelectedProduct();
+    openCart();
+}
+
+
+// UPDATE CART
+
+function updateCart() {
+
+    let totalItems = 0;
+    let total = 0;
+    let html = "";
+
+    cart.forEach((item, index) => {
+
+        totalItems += item.quantity;
+        total += item.price * item.quantity;
+
+        html += `
+            <div class="cart-item">
+
+                <img src="${item.image}">
+
+                <div>
+                    <p><b>${item.name}</b></p>
+                    <p>Size: ${item.size}</p>
+                    <p>₹${item.price} × ${item.quantity}</p>
+
+                    <button class="remove-btn"
+                            onclick="removeItem(${index})">
+                        Remove
+                    </button>
+                </div>
+
+            </div>
+        `;
+    });
+
+    if (cart.length === 0) {
+        html = "<p>Your shopping bag is empty.</p>";
+    }
+
+    document.getElementById("cartItems").innerHTML = html;
+    document.getElementById("cartCount").innerText = totalItems;
+    document.getElementById("cartTotal").innerText = "Total: ₹" + total;
+}
+
+
+// REMOVE ITEM
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+
+// OPEN AND CLOSE CART
+
+function openCart() {
+    document.getElementById("cartPanel").classList.add("open");
+}
+
+function closeCart() {
+    document.getElementById("cartPanel").classList.remove("open");
+}
+
+
+// CLOSE PRODUCT DETAILS
+
+function closeDetail() {
+    document.getElementById("detailOverlay").classList.remove("show");
+}
+
+function overlayClose(event) {
+    if (event.target.id === "detailOverlay") {
+        closeDetail();
+    }
+}
+
+
+// CHECKOUT DEMO
+
+function checkoutDemo() {
+
+    if (cart.length === 0) {
+        showToast("Your shopping bag is empty!");
+        return;
+    }
+
+    alert(
+        "Thank you for shopping with Zelvora! " +
+        "This is a demo checkout. Online payment and real orders " +
+        "are not connected yet."
+    );
+}
+
+
+// SIDEBAR OPEN AND CLOSE
+
+function toggleSidebar() {
+
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebarBackdrop").classList.add("show");
+}
+
+function closeSidebar() {
+
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarBackdrop").classList.remove("show");
+}
+
+
+// TOAST MESSAGE
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.innerText = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+
+// START WEBSITE
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
